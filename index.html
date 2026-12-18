@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Percentage Calculator Tool</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#ecfeff;color:#123;margin:0;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}main{background:#fff;max-width:520px;width:100%;padding:28px;border-radius:18px;box-shadow:0 12px 35px rgba(0,90,110,.15)}h1{margin-top:0;color:#0e7490}label{display:block;margin:16px 0 6px;font-weight:650}input,select,button{width:100%;padding:12px;border:1px solid #a5e3ef;border-radius:10px;font-size:1rem;box-sizing:border-box}button{background:#0891b2;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}#result{background:#cffafe;border-radius:12px;padding:16px;margin-top:20px;line-height:1.6}</style></head>
+<body><main>
+<h1>% Percentage Calculator</h1><p>Calculate a percentage of a number, a share as a percentage, or percentage change.</p>
+<label for="mode">Calculation</label><select id="mode"><option value="of">What is A% of B?</option><option value="share">A is what percentage of B?</option><option value="change">Percentage change from A to B</option><option value="discount">Price B after A% discount</option></select>
+<label for="a">A</label><input id="a" type="number" step="any" value="15">
+<label for="b">B</label><input id="b" type="number" step="any" value="240">
+<button id="calc" type="button">Calculate</button><div id="result" aria-live="polite"></div>
+</main><script>
+const $=id=>document.getElementById(id),fmt=n=>Number(n.toFixed(4)).toLocaleString('en-GB');
+function calc(){const a=Number($('a').value),b=Number($('b').value),m=$('mode').value;let out='';
+if(Number.isNaN(a)||Number.isNaN(b)){out='Please enter both numbers.';}
+else if(m==='of')out=fmt(a)+'% of '+fmt(b)+' = <strong>'+fmt(a*b/100)+'</strong>';
+else if(m==='share')out=b===0?'B cannot be zero.':fmt(a)+' is <strong>'+fmt(a/b*100)+'%</strong> of '+fmt(b);
+else if(m==='change')out=a===0?'A cannot be zero.':'Change from '+fmt(a)+' to '+fmt(b)+' is <strong>'+fmt((b-a)/Math.abs(a)*100)+'%</strong>';
+else out='After '+fmt(a)+'% off, '+fmt(b)+' becomes <strong>'+fmt(b*(1-a/100))+'</strong> (you save '+fmt(b*a/100)+')';
+$('result').innerHTML=out;}
+$('calc').addEventListener('click',calc);$('mode').addEventListener('change',calc);calc();
+</script></body></html>
